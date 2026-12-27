@@ -1,3 +1,4 @@
+using clinicSystem;
 using Data;
 using Microsoft.EntityFrameworkCore;
 
@@ -13,6 +14,8 @@ builder.Services.AddDbContext<ClinicDbContext>(options =>
 
 
 var app = builder.Build();
+
+await app.MigrateAndSeedAsync();
 
 if (app.Environment.IsDevelopment())
 {
