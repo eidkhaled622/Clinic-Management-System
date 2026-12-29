@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using clinicSystem.entity;
 using entity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Internal;
@@ -21,5 +22,6 @@ namespace Data
         }
 
         public DbSet<Clinic> clinics { get; set; }
+        public DbSet<Doctor> doctors { get; set; }
     }
 }
