@@ -1,5 +1,12 @@
+using AutoMapper.Configuration;
 using clinicSystem;
+using clinicSystem.Profiles;
+using clinicSystem.reposatories.Base;
+using clinicSystem.reposatories.Classes;
+using clinicSystem.Services.Classes;
+using clinicSystem.Services.interfaces;
 using Data;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,6 +19,14 @@ builder.Services.AddOpenApi();
 builder.Services.AddDbContext<ClinicDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+builder.Services.AddScoped(typeof(IGenericClass<>), typeof(GenericClass<>));
+
+builder.Services.AddScoped<IClinicService, ClinicService>();
+
+builder.Services.AddAutoMapper(config =>
+{
+    config.AddProfile<MappingProfile>();
+});
 
 var app = builder.Build();
 

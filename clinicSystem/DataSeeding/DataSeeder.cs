@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
+using clinicSystem.entity;
 using Data;
 using entity;
 using Microsoft.EntityFrameworkCore;
@@ -21,6 +22,14 @@ namespace clinicSystem.DataSeeding
                 var clinics = LoadFromJson<Clinic>(filePath, "clinics.json");
                 _context.clinics.AddRange(clinics);
                 logger.LogInformation($"Seeded {clinics.Count} clinics");
+
+            }
+            if (!await _context.doctors.AnyAsync(ct))
+            {
+
+                var doctors = LoadFromJson<Doctor>(filePath, "doctors.json");
+                _context.doctors.AddRange(doctors);
+                logger.LogInformation($"Seeded {doctors.Count} clinics");
 
             }
 

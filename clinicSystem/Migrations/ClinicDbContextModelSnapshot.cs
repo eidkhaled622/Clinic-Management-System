@@ -22,6 +22,49 @@ namespace clinicSystem.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("clinicSystem.entity.Doctor", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreationDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Email")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Phone")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<int>("Title")
+                        .HasColumnType("int");
+
+                    b.Property<int>("clinicId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("yearsOfExperience")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Phone")
+                        .IsUnique();
+
+                    b.HasIndex("clinicId");
+
+                    b.ToTable("doctors");
+                });
+
             modelBuilder.Entity("entity.Clinic", b =>
                 {
                     b.Property<int>("Id")
@@ -59,6 +102,22 @@ namespace clinicSystem.Migrations
                         .HasFilter("[Name] IS NOT NULL");
 
                     b.ToTable("clinics");
+                });
+
+            modelBuilder.Entity("clinicSystem.entity.Doctor", b =>
+                {
+                    b.HasOne("entity.Clinic", "_clinic")
+                        .WithMany("doctors")
+                        .HasForeignKey("clinicId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("_clinic");
+                });
+
+            modelBuilder.Entity("entity.Clinic", b =>
+                {
+                    b.Navigation("doctors");
                 });
 #pragma warning restore 612, 618
         }
