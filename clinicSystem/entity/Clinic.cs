@@ -13,6 +13,6 @@ namespace entity
         public string Location { get; set; }
         public string Phone { get; set; }
         public bool IsActive { get; set; }
-        public IEnumerable<Doctor> doctors { get; set; }
+        public ICollection<Doctor> doctors { get; set; }
     }
 }

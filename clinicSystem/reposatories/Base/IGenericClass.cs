@@ -13,6 +13,5 @@ namespace clinicSystem.reposatories.Base
         Task<int> UpdateAsync(T entity, CancellationToken ct = default);
         Task<int> DeleteAsync(T entity, CancellationToken ct = default);
 
-
     }
 }

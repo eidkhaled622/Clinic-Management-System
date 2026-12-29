@@ -15,6 +15,7 @@ namespace clinicSystem.Profiles
         public MappingProfile()
         {
             MapClinic();
+            MapDoctor();
         }
         private void MapClinic()
         {
@@ -22,12 +23,14 @@ namespace clinicSystem.Profiles
             CreateMap<ClinicDto, Clinic>();
             CreateMap<CreateClinicDto, Clinic>();
             CreateMap<UpdateClinicDto, Clinic>();
+        }
 
+        private void MapDoctor()
+        {
             CreateMap<Doctor, DoctorDto>()
-                .ForMember(d => d.clinicName, o => o.MapFrom(s => s._clinic.Name));
+                .ForMember(d => d.clinicName, o => o.MapFrom(s => s.Clinic.Name));
             CreateMap<DoctorDto, Doctor>();
             CreateMap<DoctorModificationDto, Clinic>();
-
         }
     }
 }

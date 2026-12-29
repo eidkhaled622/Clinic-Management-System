@@ -57,6 +57,9 @@ namespace clinicSystem.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("FullName")
+                        .IsUnique();
+
                     b.HasIndex("Phone")
                         .IsUnique();
 
@@ -106,13 +109,13 @@ namespace clinicSystem.Migrations
 
             modelBuilder.Entity("clinicSystem.entity.Doctor", b =>
                 {
-                    b.HasOne("entity.Clinic", "_clinic")
+                    b.HasOne("entity.Clinic", "Clinic")
                         .WithMany("doctors")
                         .HasForeignKey("clinicId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("_clinic");
+                    b.Navigation("Clinic");
                 });
 
             modelBuilder.Entity("entity.Clinic", b =>

@@ -20,8 +20,10 @@ builder.Services.AddDbContext<ClinicDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.AddScoped(typeof(IGenericClass<>), typeof(GenericClass<>));
+builder.Services.AddScoped<IDoctorRepo, DoctorRepo>();
 
 builder.Services.AddScoped<IClinicService, ClinicService>();
+builder.Services.AddScoped<IDoctorInterface, DoctorService>();
 
 builder.Services.AddAutoMapper(config =>
 {

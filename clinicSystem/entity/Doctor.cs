@@ -17,7 +17,6 @@ namespace clinicSystem.entity
         public decimal yearsOfExperience { get; set; }
 
         public int clinicId { get; set; }
-        [NotMapped]
-        public Clinic _clinic { get; set; }
+        public Clinic Clinic { get; set; }
     }
 }
