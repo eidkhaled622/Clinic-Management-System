@@ -41,7 +41,7 @@ namespace clinicSystem.Services.Classes
 
         public async Task<DoctorDto> CreateAsync(DoctorModificationDto doctor, CancellationToken ct = default)
         {
-            if (!await _doctorRepo.IsDoctorExits(doctor.Phone, ct))
+            if (await _doctorRepo.IsDoctorExits(doctor.Phone, ct))
             {
                 return null;
             }

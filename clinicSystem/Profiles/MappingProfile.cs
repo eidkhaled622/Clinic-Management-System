@@ -30,7 +30,7 @@ namespace clinicSystem.Profiles
             CreateMap<Doctor, DoctorDto>()
                 .ForMember(d => d.clinicName, o => o.MapFrom(s => s.Clinic.Name));
             CreateMap<DoctorDto, Doctor>();
-            CreateMap<DoctorModificationDto, Clinic>();
+            CreateMap<DoctorModificationDto, Doctor>();
         }
     }
 }
